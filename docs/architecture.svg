@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="640" viewBox="0 0 900 640" role="img" aria-labelledby="title desc">
+  <title id="title">schism: from a grammar file to a verdict</title>
+  <desc id="desc">A grammar file is read by the dsl, checked into a Grammar object, and expanded into a canonical LR(1) machine. Merging states by core gives the LALR table used for parsing and emission; the canonical states are kept so that every conflict can be turned into a shortest witness, replayed, and classified as ambiguous, a merge artifact, or not LR(1).</desc>
+
+  <rect width="900" height="640" fill="#fbfbfa"/>
+
+  <text x="48" y="46" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="20" font-weight="600" fill="#111827">schism</text>
+  <text x="128" y="46" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#6b7280">a conflict, with the shortest input that reaches it</text>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#9ca3af"/>
+    </marker>
+  </defs>
+
+  <!-- connectors -->
+  <g stroke="#9ca3af" stroke-width="1.2" fill="none" marker-end="url(#arrow)">
+    <path d="M 145 140 L 145 176"/>
+    <path d="M 145 240 L 145 286"/>
+    <path d="M 230 323 L 326 323"/>
+    <path d="M 415 356 L 415 406"/>
+    <path d="M 330 440 L 234 440"/>
+    <path d="M 145 356 L 145 416"/>
+    <path d="M 145 486 L 145 536"/>
+    <path d="M 500 323 L 560 323 L 560 233 L 636 233"/>
+    <path d="M 560 323 L 560 363 L 636 363"/>
+  </g>
+
+  <!-- stage cards -->
+  <g font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+    <g>
+      <rect x="60" y="80" width="170" height="60" rx="9" fill="#ffffff" stroke="#e5e7eb"/>
+      <text x="76" y="106" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#111827">grammars/*.g</text>
+      <text x="76" y="124" font-size="10.5" fill="#6b7280">tokens · precedence · rules</text>
+    </g>
+
+    <g>
+      <rect x="60" y="180" width="170" height="60" rx="9" fill="#ffffff" stroke="#e5e7eb"/>
+      <text x="76" y="206" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#111827">Grammar</text>
+      <text x="76" y="224" font-size="10.5" fill="#6b7280">FIRST · shortest derivation</text>
+    </g>
+
+    <g>
+      <rect x="60" y="290" width="170" height="66" rx="9" fill="#fffbeb" stroke="#f0d9a7"/>
+      <text x="76" y="316" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#7c4a03">canonical LR(1)</text>
+      <text x="76" y="334" font-size="10.5" fill="#8a6a3f">items carry lookaheads</text>
+      <text x="76" y="347" font-size="10.5" fill="#8a6a3f">nothing is merged away</text>
+    </g>
+
+    <g>
+      <rect x="330" y="290" width="170" height="66" rx="9" fill="#eff6ff" stroke="#cbdcf5"/>
+      <text x="346" y="316" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#1e40af">LALR(1) table</text>
+      <text x="346" y="334" font-size="10.5" fill="#3f5f8f">states merged by core</text>
+      <text x="346" y="347" font-size="10.5" fill="#3f5f8f">one row per state</text>
+    </g>
+
+    <g>
+      <rect x="330" y="410" width="170" height="60" rx="9" fill="#ffffff" stroke="#e5e7eb"/>
+      <text x="346" y="436" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#111827">conflict cells</text>
+      <text x="346" y="454" font-size="10.5" fill="#6b7280">two actions, one token</text>
+    </g>
+
+    <g>
+      <rect x="60" y="420" width="170" height="66" rx="9" fill="#fffbeb" stroke="#f0d9a7"/>
+      <text x="76" y="446" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#7c4a03">witness</text>
+      <text x="76" y="464" font-size="10.5" fill="#8a6a3f">shortest input to the cell</text>
+      <text x="76" y="477" font-size="10.5" fill="#8a6a3f">then replayed through it</text>
+    </g>
+
+    <g>
+      <rect x="60" y="540" width="170" height="60" rx="9" fill="#ecfdf5" stroke="#bfe6d2"/>
+      <text x="76" y="566" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#065f46">verdict</text>
+      <text x="76" y="584" font-size="10.5" fill="#3f6b5b">proved, or bounded</text>
+    </g>
+
+    <g>
+      <rect x="640" y="200" width="170" height="66" rx="9" fill="#ffffff" stroke="#e5e7eb"/>
+      <text x="656" y="226" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#111827">emit</text>
+      <text x="656" y="244" font-size="10.5" fill="#6b7280">a standalone parser</text>
+      <text x="656" y="257" font-size="10.5" fill="#6b7280">no import of schism</text>
+    </g>
+
+    <g>
+      <rect x="640" y="330" width="170" height="66" rx="9" fill="#ffffff" stroke="#e5e7eb"/>
+      <text x="656" y="356" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12.5" font-weight="600" fill="#111827">parse</text>
+      <text x="656" y="374" font-size="10.5" fill="#6b7280">a tree, or an error that</text>
+      <text x="656" y="387" font-size="10.5" fill="#6b7280">names the alternatives</text>
+    </g>
+  </g>
+
+  <!-- edge labels -->
+  <g font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.5" fill="#6b7280">
+    <text x="238" y="314">merge</text>
+    <text x="152" y="392">items</text>
+    <text x="246" y="432">the cell</text>
+    <text x="152" y="516">replay</text>
+    <text x="512" y="315">table</text>
+  </g>
+
+  <text x="48" y="620" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.5" fill="#6b7280">ambiguous: two trees of one sentence · merge artifact: the canonical machine decides</text>
+  <text x="48" y="634" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.5" fill="#6b7280">not LR(1): the conflict survives, and the search for an ambiguous sentence is bounded</text>
+</svg>
