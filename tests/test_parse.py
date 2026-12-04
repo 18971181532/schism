@@ -54,7 +54,9 @@ class ParseTest(unittest.TestCase):
     def test_the_end_of_input_is_a_position_too(self):
         with self.assertRaises(ParseError) as caught:
             parser_for(EXPR).parse("")
-        self.assertIn("ends", str(caught.exception))
+        error = caught.exception
+        self.assertIn("end of input", str(error))
+        self.assertEqual((error.line, error.column), (1, 1))
 
     def test_trailing_input_is_rejected(self):
         with self.assertRaises(ParseError) as caught:

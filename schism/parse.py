@@ -81,7 +81,7 @@ class Parser:
     def _error(self, state: int, token: Token) -> ParseError:
         expected = self.expected(state)
         if token.kind == EOF:
-            found = "the input ends"
+            found = "end of input"
         else:
             found = f"{token.kind} {token.text!r}"
         if expected:

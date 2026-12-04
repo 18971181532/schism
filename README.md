@@ -299,7 +299,7 @@ Measured on the repository at `v1.0.0`:
 | | |
 | --- | --- |
 | code | 19 modules, 3,145 lines; largest `cli.py` at 394 |
-| tests | 161 tests in 12 modules, 1,323 lines with fixtures |
+| tests | 161 tests in 12 modules, 1,325 lines with fixtures |
 | grammars | 4 examples: expression, dangling else, LR(1)-not-LALR(1), JSON |
 | demo | 4/4 claims hold |
 | emitted parser | 230 lines for `expr.g`, no import of `schism` |
